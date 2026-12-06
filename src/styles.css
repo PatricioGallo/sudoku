@@ -3,29 +3,34 @@
    ============================================================ */
 
 :root {
-  --night: #16204a;
-  --night-2: #1f2c63;
-  --night-3: #2b3a7d;
-  --paper: #f7f8ff;
-  --paper-2: #e8ebfb;
-  --ink: #16204a;
-  --ink-soft: #5b6599;
-  --pen: #3355e0;
-  --saffron: #ffc233;
-  --saffron-soft: #ffe7a6;
-  --coral: #ff5a6e;
-  --coral-soft: #ffe0e4;
-  --mint: #2bd9a0;
-  --mint-deep: #0e9b6e;
-  --sky: #8fa8ff;
-  --text: #eef0ff;
-  --text-dim: #a9b1de;
+  /* Misma mesa que el Trucazo: madera oscura, paño verde, bronce y papel crema */
+  --night: #2a1b14;   /* madera */
+  --night-2: #3a271d;
+  --night-3: #4b3426;
+  --felt: #1f5a45;
+  --felt-2: #174737;
+  --felt-light: #2a7358;
+  --brass: #c9a24b;
+  --paper: #fff6e5;
+  --paper-2: #f1e3c6;
+  --ink: #2a1b14;
+  --ink-soft: #7a6450;
+  --pen: #1f5a45;
+  --saffron: #e3c478;  /* bronce claro */
+  --saffron-soft: #f6e6bd;
+  --coral: #c23a2e;
+  --coral-soft: #f6d9d2;
+  --mint: #4caf7a;
+  --mint-deep: #2e7d4f;
+  --sky: #9cc9b4;
+  --text: #f7ecd9;
+  --text-dim: #c9b89c;
 
-  --lv-principiante: var(--mint);
-  --lv-facil: var(--sky);
-  --lv-medio: var(--saffron);
-  --lv-dificil: var(--coral);
-  --lv-experto: #b98cff;
+  --lv-principiante: #8fcca2;
+  --lv-facil: #9cc9c4;
+  --lv-medio: #e2b13c;
+  --lv-dificil: #e07a63;
+  --lv-experto: #b08ad0;
 
   --safe-t: env(safe-area-inset-top, 0px);
   --safe-r: env(safe-area-inset-right, 0px);
@@ -46,15 +51,10 @@ html, body { margin: 0; min-height: 100%; }
 
 body {
   min-height: 100dvh;
-  background-color: var(--night);
-  /* papel cuadriculado: bloques de 3 celdas con línea más marcada */
-  background-image:
-    linear-gradient(rgb(143 168 255 / 0.09) 1.5px, transparent 1.5px),
-    linear-gradient(90deg, rgb(143 168 255 / 0.09) 1.5px, transparent 1.5px),
-    linear-gradient(rgb(143 168 255 / 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(143 168 255 / 0.04) 1px, transparent 1px);
-  background-size: 96px 96px, 96px 96px, 32px 32px, 32px 32px;
-  background-position: center top;
+  /* madera pareja, como la mesa del Trucazo */
+  background:
+    repeating-linear-gradient(92deg, rgb(255 255 255 / 0.018) 0 2px, transparent 2px 9px),
+    var(--night);
   overscroll-behavior: none;
 }
 
@@ -103,11 +103,11 @@ button:focus-visible, input:focus-visible {
 }
 .btn:active { transform: scale(0.97); }
 .btn-primary {
-  background: var(--saffron);
+  background: var(--brass);
   color: var(--ink);
-  box-shadow: 0 4px 0 #c8901a;
+  box-shadow: 0 4px 0 #8f6f27;
 }
-.btn-primary:active { box-shadow: 0 1px 0 #c8901a; transform: translateY(3px); }
+.btn-primary:active { box-shadow: 0 1px 0 #8f6f27; transform: translateY(3px); }
 .btn-primary:disabled { opacity: 0.6; }
 .btn-ghost {
   color: var(--ink);
@@ -144,7 +144,7 @@ button:focus-visible, input:focus-visible {
 .logo .tile.digit {
   background: transparent;
   color: var(--sky);
-  box-shadow: inset 0 0 0 2px rgb(143 168 255 / 0.35);
+  box-shadow: inset 0 0 0 2px rgb(201 162 75 / 0.35);
   font-weight: 500;
 }
 .logo .tile:nth-child(5) { background: var(--saffron); }
@@ -154,9 +154,9 @@ button:focus-visible, input:focus-visible {
   animation: tile-drop 0.55s cubic-bezier(0.2, 1.4, 0.4, 1) both;
   animation-delay: calc(var(--i) * 70ms + 120ms);
 }
-.logo-big .tile.digit { box-shadow: inset 0 0 0 2px rgb(143 168 255 / 0.35); }
+.logo-big .tile.digit { box-shadow: inset 0 0 0 2px rgb(201 162 75 / 0.35); }
 .logo-small .tile { font-size: 0; }
-.logo-small .tile.digit { box-shadow: none; background: rgb(143 168 255 / 0.35); }
+.logo-small .tile.digit { box-shadow: none; background: rgb(201 162 75 / 0.35); }
 
 @keyframes tile-drop {
   from { opacity: 0; transform: translateY(-60px) rotate(-8deg); }
@@ -211,7 +211,7 @@ button:focus-visible, input:focus-visible {
   font-weight: 500;
   color: var(--text);
   background: rgb(255 255 255 / 0.06);
-  border: 2px solid rgb(143 168 255 / 0.25);
+  border: 2px solid rgb(201 162 75 / 0.25);
   border-radius: 14px;
   padding: 14px 16px;
   transition: border-color 0.15s ease, background-color 0.15s ease;
@@ -225,8 +225,8 @@ button:focus-visible, input:focus-visible {
   margin: 0;
   padding: 12px 14px;
   border-radius: 12px;
-  background: rgb(255 90 110 / 0.15);
-  color: #ffc2ca;
+  background: rgb(194 58 46 / 0.2);
+  color: #f6c3b9;
   font-size: 0.95rem;
   line-height: 1.35;
 }
@@ -312,16 +312,16 @@ button:focus-visible, input:focus-visible {
 .level-principiante { --lv: var(--lv-principiante); }
 .level-facil { --lv: var(--lv-facil); }
 .level-medio { --lv: var(--lv-medio); }
-.level-dificil { --lv: var(--lv-dificil); color: #2a0a12; }
-.level-experto { --lv: var(--lv-experto); color: #1d0b3d; }
-.level-maestro { --lv: #0b1030; color: var(--saffron); box-shadow: 0 5px 0 rgb(0 0 0 / 0.35), inset 0 0 0 2px var(--saffron); }
-.level-maestro .level-best { background: rgb(255 194 51 / 0.18); }
+.level-dificil { --lv: var(--lv-dificil); color: #2a0e08; }
+.level-experto { --lv: var(--lv-experto); color: #24112f; }
+.level-maestro { --lv: #17100b; color: var(--saffron); box-shadow: 0 5px 0 rgb(0 0 0 / 0.35), inset 0 0 0 2px var(--saffron); }
+.level-maestro .level-best { background: rgb(227 196 120 / 0.18); }
 
 /* Niveles bloqueados */
 .level.is-locked {
   background: rgb(255 255 255 / 0.06);
   color: var(--text-dim);
-  box-shadow: inset 0 0 0 2px rgb(143 168 255 / 0.18);
+  box-shadow: inset 0 0 0 2px rgb(201 162 75 / 0.18);
   cursor: default;
 }
 .level.is-locked:active { transform: none; }
@@ -363,10 +363,12 @@ button:focus-visible, input:focus-visible {
 
 /* ---------- Ranking ---------- */
 .ranking {
-  background: var(--night-2);
+  background:
+    radial-gradient(120% 80% at 0% 0%, rgb(255 255 255 / 0.06), transparent 60%),
+    linear-gradient(160deg, var(--felt), var(--felt-2));
   border-radius: 22px;
   padding: 18px 16px 10px;
-  border: 1px solid rgb(143 168 255 / 0.15);
+  border: 1px solid rgb(201 162 75 / 0.45);
 }
 .ranking h3 {
   margin: 0 0 12px;
@@ -411,12 +413,12 @@ button:focus-visible, input:focus-visible {
   align-items: center;
   gap: 12px;
   padding: 10px 2px;
-  border-top: 1px solid rgb(143 168 255 / 0.12);
+  border-top: 1px solid rgb(201 162 75 / 0.12);
   font-variant-numeric: tabular-nums;
 }
 .row:first-child { border-top: 0; }
 .row.is-new, .row.is-me {
-  background: rgb(255 194 51 / 0.14);
+  background: rgb(227 196 120 / 0.14);
   border-radius: 12px;
   padding-left: 8px;
   padding-right: 8px;
@@ -434,8 +436,8 @@ button:focus-visible, input:focus-visible {
   color: var(--text-dim);
 }
 .pos-1 { background: var(--saffron); color: var(--ink); }
-.pos-2 { background: #d5dbf7; color: var(--ink); }
-.pos-3 { background: #e9a66b; color: var(--ink); }
+.pos-2 { background: #ddd3c2; color: var(--ink); }
+.pos-3 { background: #c98a55; color: var(--ink); }
 .time { font-size: 1.2rem; font-weight: 800; }
 .detail { font-size: 0.82rem; color: var(--text-dim); }
 .detail { line-height: 1.3; }
@@ -471,14 +473,14 @@ button:focus-visible, input:focus-visible {
   margin: 0;
   padding: 10px 14px;
   border-radius: 12px;
-  background: rgb(43 217 160 / 0.15);
-  color: #9ff0d2;
+  background: rgb(76 175 122 / 0.18);
+  color: #b6e6c8;
   font-size: 0.95rem;
 }
 .btn-danger {
   background: transparent;
-  color: #ffb3bd;
-  border: 2px solid rgb(255 90 110 / 0.45);
+  color: #f2a99c;
+  border: 2px solid rgb(194 58 46 / 0.6);
 }
 
 /* ---------- Splash ---------- */
@@ -511,8 +513,10 @@ button:focus-visible, input:focus-visible {
   gap: 12px;
   padding: 18px 16px;
   border-radius: 22px;
-  background: var(--night-2);
-  border: 1px solid rgb(143 168 255 / 0.15);
+  background:
+    radial-gradient(120% 80% at 0% 0%, rgb(255 255 255 / 0.06), transparent 60%),
+    linear-gradient(160deg, var(--felt), var(--felt-2));
+  border: 1px solid rgb(201 162 75 / 0.45);
 }
 .panel h3 { margin: 0; font-size: 1.15rem; }
 .panel .btn-primary:disabled { opacity: 1; background: rgb(255 255 255 / 0.08); color: var(--text-dim); box-shadow: none; }
@@ -542,7 +546,7 @@ button:focus-visible, input:focus-visible {
 .level-pill-medio { background: var(--lv-medio); }
 .level-pill-dificil { background: var(--lv-dificil); }
 .level-pill-experto { background: var(--lv-experto); }
-.level-pill-maestro { background: #0b1030; color: var(--saffron); box-shadow: inset 0 0 0 2px var(--saffron); }
+.level-pill-maestro { background: #17100b; color: var(--saffron); box-shadow: inset 0 0 0 2px var(--saffron); }
 .clock {
   font-size: 2rem;
   font-weight: 800;
@@ -578,7 +582,7 @@ button:focus-visible, input:focus-visible {
   border: 2px solid var(--mint);
   opacity: 0.45;
 }
-.bulb.on { background: var(--mint); opacity: 1; box-shadow: 0 0 10px rgb(43 217 160 / 0.6); }
+.bulb.on { background: var(--mint); opacity: 1; box-shadow: 0 0 10px rgb(76 175 122 / 0.6); }
 .counter-hints span { margin-left: 3px; }
 
 /* Tablero: 9 cajas separadas, cada una con 9 celdas */
@@ -595,9 +599,15 @@ button:focus-visible, input:focus-visible {
   gap: 4px;
   padding: 4px;
   aspect-ratio: 1;
-  border-radius: 16px;
-  background: var(--night-3);
-  box-shadow: 0 10px 30px rgb(0 0 0 / 0.35);
+  padding: 7px;
+  gap: 5px;
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at center, var(--felt-light), var(--felt) 55%, var(--felt-2));
+  box-shadow:
+    inset 0 0 0 2px var(--brass),
+    inset 0 0 0 3px var(--saffron),
+    0 10px 26px rgb(0 0 0 / 0.45);
   transition: filter 0.25s ease;
 }
 .board.is-paused { filter: blur(10px) saturate(0.5); }
@@ -607,7 +617,8 @@ button:focus-visible, input:focus-visible {
   gap: 1.5px;
   border-radius: 10px;
   overflow: hidden;
-  background: #b9c3ec;
+  background: #d4bf93;
+  box-shadow: 0 2px 4px rgb(0 0 0 / 0.3);
 }
 .cell {
   position: relative;
@@ -622,17 +633,17 @@ button:focus-visible, input:focus-visible {
   line-height: 1;
   transition: background-color 0.1s ease;
 }
-.cell:active { background: #dfe5ff; }
+.cell:active { background: #f3e5c6; }
 .cell.given { color: var(--ink); font-weight: 800; }
 /* fila, columna y caja de la casilla elegida: tinte suave, las líneas siguen visibles */
-.cell.related { background: #e6ebff; }
+.cell.related { background: #f6ead0; }
 /* mismo número que la casilla elegida */
-.cell.same { background: #d6defe; color: var(--ink); font-weight: 800; }
+.cell.same { background: #eedcb2; color: var(--ink); font-weight: 800; }
 /* casilla elegida: un sombreado apenas más fuerte */
-.cell.selected { background: #c9d4ff; }
+.cell.selected { background: #e8cf8f; }
 .cell.hinted { color: var(--mint-deep); font-weight: 800; }
 .cell.wrong { color: var(--coral); background: var(--coral-soft); }
-.cell.wrong.selected { background: #ffc7cf; }
+.cell.wrong.selected { background: #f0bfb4; }
 
 .cell.filled > span, .cell.hinted > span { animation: pop 0.28s cubic-bezier(0.3, 1.6, 0.5, 1); }
 .cell.wrong > span { animation: shake 0.35s ease; }
@@ -654,7 +665,7 @@ button:focus-visible, input:focus-visible {
   justify-content: center;
   gap: 4px;
   border-radius: 16px;
-  background: rgb(22 32 74 / 0.45);
+  background: rgb(42 27 20 / 0.45);
   color: var(--text);
   font-weight: 500;
 }
@@ -678,10 +689,10 @@ button:focus-visible, input:focus-visible {
   border-radius: 14px;
   background: var(--paper);
   color: var(--ink);
-  box-shadow: 0 4px 0 #b9c1ea;
+  box-shadow: 0 4px 0 #cdb27a;
   transition: transform 0.08s ease, box-shadow 0.08s ease, opacity 0.2s ease;
 }
-.numpad button:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #b9c1ea; }
+.numpad button:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #cdb27a; }
 .numpad button:disabled { opacity: 0.18; box-shadow: none; }
 .numpad .num { font-size: 1.7rem; font-weight: 700; line-height: 1; }
 .numpad .left { font-size: 0.66rem; font-weight: 600; color: var(--ink-soft); height: 0.8em; margin-top: 2px; }
@@ -701,7 +712,7 @@ button:focus-visible, input:focus-visible {
   padding: 10px 0 9px;
   border-radius: 16px;
   background: var(--night-2);
-  border: 1px solid rgb(143 168 255 / 0.15);
+  border: 1px solid rgb(201 162 75 / 0.15);
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--text-dim);
@@ -734,7 +745,7 @@ button:focus-visible, input:focus-visible {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  background: rgb(10 15 40 / 0.6);
+  background: rgb(15 9 6 / 0.6);
   animation: fade-in 0.25s ease both;
   padding: calc(var(--safe-t) + 40px) var(--safe-r) 0 var(--safe-l);
 }
@@ -762,16 +773,16 @@ button:focus-visible, input:focus-visible {
   font-variant-numeric: tabular-nums;
 }
 .win-detail { margin: 6px 0 18px; color: var(--ink-soft); line-height: 1.4; }
-.win .ranking { background: var(--paper-2); border: 0; color: var(--ink); }
-.win .tab { background: rgb(22 32 74 / 0.07); color: var(--ink-soft); }
+.win .ranking { background: var(--paper-2); border: 0; color: var(--ink); box-shadow: none; }
+.win .tab { background: rgb(42 27 20 / 0.07); color: var(--ink-soft); }
 .win .tab[aria-selected='true'] { color: var(--ink); }
-.win .row { border-color: rgb(22 32 74 / 0.08); }
+.win .row { border-color: rgb(42 27 20 / 0.08); }
 .win .detail, .win .date, .win .empty { color: var(--ink-soft); }
-.win .pos { background: rgb(22 32 74 / 0.08); color: var(--ink-soft); }
+.win .pos { background: rgb(42 27 20 / 0.08); color: var(--ink-soft); }
 .win .pos-1 { background: var(--saffron); color: var(--ink); }
-.win .pos-2 { background: #c9d0f2; color: var(--ink); }
-.win .pos-3 { background: #e9a66b; color: var(--ink); }
-.win .segmented { background: rgb(22 32 74 / 0.07); }
+.win .pos-2 { background: #ddd3c2; color: var(--ink); }
+.win .pos-3 { background: #c98a55; color: var(--ink); }
+.win .segmented { background: rgb(42 27 20 / 0.07); }
 .win .segmented button[aria-selected='true'] { background: var(--ink); color: var(--paper); }
 .win .segmented button { color: var(--ink-soft); }
 .win .row.is-new, .win .row.is-me { background: var(--saffron-soft); }
@@ -817,14 +828,14 @@ button:focus-visible, input:focus-visible {
 
 /* ---------- Retomar partida ---------- */
 .resume {
-  --lv: var(--sky);
+  --lv: var(--saffron);
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: center;
   gap: 4px 14px;
   padding: 16px 16px 14px;
   border-radius: 20px;
-  background: var(--night-2);
+  background: linear-gradient(160deg, var(--felt), var(--felt-2));
   border: 2px solid var(--lv);
   text-align: left;
   transition: transform 0.12s ease;
@@ -853,7 +864,7 @@ button:focus-visible, input:focus-visible {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: var(--night-2);
+  background: var(--felt-2);
   font-size: 0.85rem;
 }
 .resume-bar { display: none; }
@@ -867,7 +878,7 @@ button:focus-visible, input:focus-visible {
   display: grid;
   place-items: center;
   padding: calc(var(--safe-t) + 16px) calc(var(--safe-r) + 16px) calc(var(--safe-b) + 16px) calc(var(--safe-l) + 16px);
-  background: rgb(10 15 40 / 0.65);
+  background: rgb(15 9 6 / 0.65);
   animation: fade-in 0.2s ease both;
 }
 .dialog {
@@ -890,12 +901,12 @@ button:focus-visible, input:focus-visible {
   margin: -4px 0 12px;
   padding: 9px 12px;
   border-radius: 12px;
-  background: rgb(255 194 51 / 0.14);
-  color: #ffe3a0;
+  background: rgb(227 196 120 / 0.14);
+  color: #f1dca4;
   font-size: 0.88rem;
   line-height: 1.35;
 }
-.netbar.is-syncing { background: rgb(43 217 160 / 0.14); color: #9ff0d2; }
+.netbar.is-syncing { background: rgb(76 175 122 / 0.16); color: #b6e6c8; }
 .stale { margin: 0 0 8px; font-size: 0.82rem; color: var(--text-dim); }
 .win .stale { color: var(--ink-soft); }
 .win-offline {
@@ -928,7 +939,7 @@ button:focus-visible, input:focus-visible {
 .notes i.hit {
   color: var(--ink);
   font-weight: 800;
-  background: #ffd970;
+  background: var(--saffron);
   border-radius: 4px;
 }
 
@@ -953,7 +964,7 @@ button:focus-visible, input:focus-visible {
 .tool-badge { right: 8px; top: 6px; }
 
 /* Teclado en modo notas: números chicos, como si fueran anotaciones */
-.numpad.is-notes button { background: #dfe5ff; box-shadow: 0 4px 0 #a9b4e6; }
+.numpad.is-notes button { background: var(--paper-2); box-shadow: 0 4px 0 #bfa06a; }
 .numpad.is-notes .num { font-size: 1.15rem; font-weight: 600; color: var(--pen); align-self: flex-start; margin-left: 8px; }
 
 /* ---------- Rango ---------- */
@@ -971,7 +982,7 @@ button:focus-visible, input:focus-visible {
 .rank-medio { background: var(--lv-medio); }
 .rank-dificil { background: var(--lv-dificil); }
 .rank-experto { background: var(--lv-experto); }
-.rank-maestro { background: #0b1030; color: var(--saffron); box-shadow: inset 0 0 0 2px var(--saffron); }
+.rank-maestro { background: #17100b; color: var(--saffron); box-shadow: inset 0 0 0 2px var(--saffron); }
 
 .panel-note { margin: -4px 0 2px; color: var(--text-dim); line-height: 1.4; }
 .ladder { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
@@ -992,7 +1003,7 @@ button:focus-visible, input:focus-visible {
   top: 30px;
   bottom: -9px;
   width: 2px;
-  background: rgb(143 168 255 / 0.2);
+  background: rgb(201 162 75 / 0.2);
 }
 .step-principiante { --c: var(--lv-principiante); }
 .step-facil { --c: var(--lv-facil); }
@@ -1011,8 +1022,8 @@ button:focus-visible, input:focus-visible {
   z-index: 1;
 }
 .step.is-open .step-dot { background: var(--c); }
-.step-maestro.is-open .step-dot { background: #0b1030; box-shadow: inset 0 0 0 2px var(--saffron); }
-.step-maestro .step-name::after { background: #0b1030 !important; color: var(--saffron) !important; box-shadow: inset 0 0 0 1.5px var(--saffron); }
+.step-maestro.is-open .step-dot { background: #17100b; box-shadow: inset 0 0 0 2px var(--saffron); }
+.step-maestro .step-name::after { background: #17100b !important; color: var(--saffron) !important; box-shadow: inset 0 0 0 1.5px var(--saffron); }
 .step.is-open { color: var(--text); }
 .step-name { font-weight: 700; }
 .step.is-rank .step-name::after {
@@ -1035,7 +1046,7 @@ button:focus-visible, input:focus-visible {
   padding: 16px 20px;
   border-radius: 18px;
   background: var(--night-2);
-  border: 1px solid rgb(143 168 255 / 0.2);
+  border: 1px solid rgb(201 162 75 / 0.2);
   font-weight: 700;
 }
 .generating .logo { animation: spin-tiles 1s ease-in-out infinite; }
@@ -1102,8 +1113,8 @@ button:focus-visible, input:focus-visible {
 .rk-aprendiz { --c: var(--sky); }
 .rk-avanzado { --c: var(--saffron); }
 .rk-maestro { --c: var(--coral); }
-.rk-gran-maestro { --c: #b98cff; }
-.rk-leyenda { --c: #0b1030; --c-text: var(--saffron); --c-ring: var(--saffron); }
+.rk-gran-maestro { --c: var(--lv-experto); }
+.rk-leyenda { --c: #17100b; --c-text: var(--saffron); --c-ring: var(--saffron); }
 .rank-badge[class*='rk-'],
 .mini-rank[class*='rk-'],
 .rank-up[class*='rk-'] {
@@ -1128,3 +1139,87 @@ button:focus-visible, input:focus-visible {
   pointer-events: none;
 }
 html { background: var(--night); }
+
+/* ============================================================
+   Estética Trucazo: letra de cartel (Alfa Slab One) para títulos
+   y números grandes, con la sombra roja del logo.
+   ============================================================ */
+.wordmark,
+.greeting,
+.level-name,
+.resume-title,
+.pause-title,
+.dialog h3,
+.profile-hero h2,
+.win-time,
+.clock,
+.points-total b,
+.ranking h3,
+.panel h3,
+.section-label {
+  font-family: 'Alfa Slab One', serif;
+  font-weight: 400;
+  font-stretch: normal;
+  letter-spacing: 0.01em;
+}
+.wordmark {
+  font-size: 1.6rem;
+  color: var(--paper);
+  text-shadow: 2px 2px 0 var(--coral), 3px 3px 0 rgb(0 0 0 / 0.35);
+}
+.greeting { color: var(--paper); line-height: 1.05; }
+.clock { font-size: 1.9rem; color: var(--paper); }
+.win-time { letter-spacing: 0; }
+.pause-title { color: var(--paper); text-shadow: 2px 2px 0 var(--coral); }
+.ranking h3, .panel h3 { color: var(--saffron); font-size: 1.1rem; }
+.section-label { color: var(--saffron); font-size: 0.95rem; }
+
+/* Logo: fichas de papel crema con letra de cartel; el centro en rojo y los números en bronce */
+.logo .tile {
+  font-family: 'Alfa Slab One', serif;
+  font-weight: 400;
+  font-stretch: normal;
+  font-size: calc(var(--s) * 0.56);
+  background: var(--paper);
+  color: var(--ink);
+}
+.logo .tile:nth-child(5) { background: var(--coral); color: var(--paper); }
+.logo .tile.digit {
+  background: rgb(0 0 0 / 0.18);
+  color: var(--saffron);
+  box-shadow: inset 0 0 0 2px var(--brass);
+}
+.logo-big {
+  padding: 14px;
+  border-radius: 26px;
+  background: radial-gradient(ellipse at center, var(--felt-light), var(--felt) 50%, var(--felt-2));
+  box-shadow:
+    inset 0 0 0 3px var(--brass),
+    inset 0 0 0 4px var(--saffron),
+    inset 0 0 0 8px var(--night-3),
+    inset 0 0 30px rgb(0 0 0 / 0.35),
+    0 12px 26px rgb(0 0 0 / 0.45);
+  padding: 20px;
+}
+.logo-big .tile { box-shadow: 0 5px 0 #cdb27a, 0 8px 14px rgb(0 0 0 / 0.35); }
+.logo-big .tile:nth-child(5) { box-shadow: 0 5px 0 #8a2219, 0 8px 14px rgb(0 0 0 / 0.35); }
+.logo-big .tile.digit { box-shadow: inset 0 0 0 2px var(--brass); }
+.logo-small .tile { background: var(--paper); }
+.logo-small .tile:nth-child(5) { background: var(--coral); }
+.logo-small .tile.digit { background: var(--brass); }
+.generating .logo-small .tile.digit { background: var(--brass); }
+
+/* Avatar, herramientas y botón de pausa: madera con filete de bronce */
+.avatar { background: var(--night-3); box-shadow: inset 0 0 0 1px rgb(201 162 75 / 0.4); }
+.btn-icon { box-shadow: inset 0 0 0 1px rgb(201 162 75 / 0.4); color: var(--saffron); }
+.tool { border-color: rgb(201 162 75 / 0.3); }
+.tool-hint .tool-icon { color: var(--mint); }
+.level { box-shadow: 0 5px 0 rgb(0 0 0 / 0.35), inset 0 0 0 2px rgb(255 255 255 / 0.25); }
+.level:active { box-shadow: 0 1px 0 rgb(0 0 0 / 0.35), inset 0 0 0 2px rgb(255 255 255 / 0.25); }
+.level-maestro { box-shadow: 0 5px 0 rgb(0 0 0 / 0.35), inset 0 0 0 2px var(--saffron); }
+.segmented button[aria-selected='true'] { background: var(--paper); color: var(--ink); }
+.win-sheet { box-shadow: inset 0 3px 0 var(--saffron); }
+.dialog { box-shadow: inset 0 0 0 3px var(--brass), 0 20px 40px rgb(0 0 0 / 0.4); }
+.field input { background: rgb(0 0 0 / 0.2); }
+.field input:focus { background: rgb(0 0 0 / 0.28); }
+.logo-small .tile { font-size: 0; }
