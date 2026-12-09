@@ -4,8 +4,8 @@ import Logo from './Logo.jsx'
 import GoogleButton from './GoogleButton.jsx'
 
 /** Entrada: con Google o con usuario y contraseña. */
-export default function Login({ initialError = '' }) {
-  const [mode, setMode] = useState('login') // login | signup
+export default function Login({ initialError = '', startMode = 'login', onDemo }) {
+  const [mode, setMode] = useState(startMode) // login | signup
   const [form, setForm] = useState({ username: '', password: '', firstName: '', lastName: '' })
   const [error, setError] = useState(initialError)
   const [loading, setLoading] = useState(false)
@@ -99,6 +99,15 @@ export default function Login({ initialError = '' }) {
           {loading ? (isSignup ? 'Creando cuenta…' : 'Entrando…') : isSignup ? 'Crear cuenta' : 'Entrar a jugar'}
         </button>
       </form>
+
+      {onDemo && (
+        <div className="login-demo">
+          <button type="button" className="btn btn-ghost" onClick={onDemo}>
+            Probar una partida
+          </button>
+          <span>Sin cuenta y sin conexión. Tu tiempo no se guarda.</span>
+        </div>
+      )}
     </div>
   )
 }

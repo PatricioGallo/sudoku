@@ -11,6 +11,7 @@ import Game from './components/Game.jsx'
 import Profile from './components/Profile.jsx'
 import Logo from './components/Logo.jsx'
 import Avatar from './components/Avatar.jsx'
+import Demo from './components/Demo.jsx'
 
 /** Si Google o Supabase devolvieron un error en la dirección, lo toma y limpia la dirección. */
 function takeAuthError() {
@@ -35,6 +36,8 @@ export default function App() {
   const [dataVersion, setDataVersion] = useState(0) // refresca rankings al sincronizar
   const [generating, setGenerating] = useState(null) // nivel que se está armando
   const [statsVersion, setStatsVersion] = useState(0)
+  // Sin cuenta: 'login' | 'demo' (partida de prueba) | 'signup' (terminó la prueba y quiere registrarse)
+  const [guest, setGuest] = useState('login')
   const stats = useStats(user?.id, dataVersion + statsVersion)
 
   // Sin conexión, la sesión puede no validarse: seguimos con el último perfil usado
@@ -69,6 +72,7 @@ export default function App() {
       setGame(null)
       return
     }
+    setGuest('login') // al cerrar sesión vuelve a la entrada normal
     setGame(loadProgress(userId))
     api
       .getProfile(userId)
@@ -136,7 +140,17 @@ export default function App() {
 
   if (!api.configured) return <SetupNeeded />
   if (user === undefined || (user && !profile)) return <Splash />
-  if (!user) return <Login initialError={authError} />
+  if (!user) {
+    if (guest === 'demo') return <Demo onExit={() => setGuest('login')} onSignup={() => setGuest('signup')} />
+    return (
+      <Login
+        key={guest}
+        initialError={authError}
+        startMode={guest === 'signup' ? 'signup' : 'login'}
+        onDemo={() => setGuest('demo')}
+      />
+    )
+  }
 
   return (
     <div className="screen app">

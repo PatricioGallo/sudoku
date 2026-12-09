@@ -21,7 +21,8 @@ const PEERS = Array.from({ length: 81 }, (_, i) => {
   return [...set]
 })
 
-export default function Game({ game, profile, stats, onProgress, onQueued, onFinished, onNewGame, onExit }) {
+// `guest`: partida de prueba sin cuenta (no guarda el tiempo ni suma puntos; `onSignup` lleva a crear la cuenta)
+export default function Game({ game, profile, stats, guest, onProgress, onQueued, onFinished, onNewGame, onExit, onSignup }) {
   // `game` trae el tablero y, si se retoma, el progreso guardado
   const { puzzle, solution, level } = game
   const [values, setValues] = useState(() => (game.values ? game.values.slice() : puzzle.slice()))
@@ -66,7 +67,7 @@ export default function Game({ game, profile, stats, onProgress, onQueued, onFin
     if (won || !values.every((v, i) => v === solution[i])) return
     setWon(true)
     setSelected(null)
-    if (!saved.current) {
+    if (!saved.current && !guest) {
       saved.current = true
       const before = totalPoints(stats)
       const earned = pointsFor({ level, seconds, errors, hints_used: MAX_HINTS - hintsLeft })
@@ -330,6 +331,33 @@ export default function Game({ game, profile, stats, onProgress, onQueued, onFin
               </span>
             ))}
           </div>
+          {guest ? (
+          <div className="win-sheet">
+            <p className="win-kicker">¡Felicidades! Lo resolviste</p>
+            <p className="win-time">{formatTime(seconds)}</p>
+            <p className="win-detail">
+              {errors} {errors === 1 ? 'error' : 'errores'} y {MAX_HINTS - hintsLeft}{' '}
+              {MAX_HINTS - hintsLeft === 1 ? 'pista usada' : 'pistas usadas'}.
+            </p>
+            <div className="demo-cta">
+              <p>
+                <b>¿Querés que cuente?</b> Creá tu cuenta gratis para guardar tus tiempos, entrar al ranking, sumar
+                puntos y subir de nivel.
+              </p>
+              <button className="btn btn-primary" onClick={onSignup}>
+                Registrarme
+              </button>
+            </div>
+            <div className="win-actions">
+              <button className="btn btn-ghost" onClick={onNewGame}>
+                Jugar otra
+              </button>
+              <button className="btn btn-ghost" onClick={onExit}>
+                Volver al inicio
+              </button>
+            </div>
+          </div>
+          ) : (
           <div className="win-sheet">
             <p className="win-kicker">{LEVELS[level].label} resuelto</p>
             <p className="win-time">{formatTime(seconds)}</p>
@@ -375,6 +403,7 @@ export default function Game({ game, profile, stats, onProgress, onQueued, onFin
               </button>
             </div>
           </div>
+          )}
         </div>
       )}
     </main>
