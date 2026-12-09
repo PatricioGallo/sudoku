@@ -4,6 +4,7 @@ import { LEVELS } from '../sudoku/generator.js'
 import { formatTime } from '../format.js'
 import { displayName } from '../api/shared.js'
 import Avatar from './Avatar.jsx'
+import { playerRowProps, useOpenPlayer } from './PlayerProfile.jsx'
 import { cachedRanking, cacheRanking, isNetworkError } from '../offline.js'
 
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`
@@ -12,6 +13,7 @@ export default function Ranking({ profile, initialLevel = 'principiante', initia
   const [scope, setScope] = useState(initialScope) // global | mine
   const [level, setLevel] = useState(initialLevel)
   const [rows, setRows] = useState(null)
+  const openPlayer = useOpenPlayer()
   const [error, setError] = useState('')
   const [stale, setStale] = useState(false) // mostrando datos guardados, sin conexión
 
@@ -83,7 +85,11 @@ export default function Ranking({ profile, initialLevel = 'principiante', initia
             const isMe = scope === 'global' && r.user_id === profile.id
             const isNew = scope === 'mine' && r.id === highlightId
             return (
-              <li key={`${scope}-${r.id ?? r.user_id}`} className={`row ${isMe ? 'is-me' : ''} ${isNew ? 'is-new' : ''}`}>
+              <li
+                key={`${scope}-${r.id ?? r.user_id}`}
+                className={`row ${scope === 'global' ? 'is-player' : ''} ${isMe ? 'is-me' : ''} ${isNew ? 'is-new' : ''}`}
+                {...(scope === 'global' ? playerRowProps(openPlayer, r.user_id) : {})}
+              >
                 <span className={`pos pos-${i + 1}`}>{i + 1}</span>
                 {scope === 'global' ? (
                   <span className="who">

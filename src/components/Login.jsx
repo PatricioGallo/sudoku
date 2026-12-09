@@ -4,7 +4,7 @@ import Logo from './Logo.jsx'
 import GoogleButton from './GoogleButton.jsx'
 
 /** Entrada: con Google o con usuario y contraseña. */
-export default function Login({ initialError = '', startMode = 'login', onDemo }) {
+export default function Login({ initialError = '', startMode = 'login', onDemo, onContact }) {
   const [mode, setMode] = useState(startMode) // login | signup
   const [form, setForm] = useState({ username: '', password: '', firstName: '', lastName: '' })
   const [error, setError] = useState(initialError)
@@ -107,6 +107,12 @@ export default function Login({ initialError = '', startMode = 'login', onDemo }
           </button>
           <span>Sin cuenta y sin conexión. Tu tiempo no se guarda.</span>
         </div>
+      )}
+
+      {onContact && (
+        <button type="button" className="link-btn login-contact" onClick={onContact}>
+          Contacto
+        </button>
       )}
     </div>
   )

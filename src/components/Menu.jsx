@@ -2,6 +2,7 @@ import { LEVELS } from '../sudoku/generator.js'
 import { formatTime } from '../format.js'
 import Ranking from './Ranking.jsx'
 import PointsRanking from './PointsRanking.jsx'
+import InstallBanner from './InstallBanner.jsx'
 import { progressPercent } from '../progress.js'
 import { LEVEL_ORDER, SCORING, formatPoints, isUnlocked, rankOf, totalPoints, unlockProgress } from '../levels.js'
 
@@ -17,6 +18,8 @@ export default function Menu({ profile, stats, current, onResume, onStart }) {
       <span className={`rank-badge rk-${rank.id} rank-inline`}>
         Rango {rank.label}, {formatPoints(points)} pts
       </span>
+
+      <InstallBanner />
 
       {current && (
         <button className={`resume resume-${current.level}`} onClick={onResume}>

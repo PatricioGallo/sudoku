@@ -1,8 +1,10 @@
 // Backend real: Supabase (cuentas, ranking global y fotos).
-import { createClient } from '@supabase/supabase-js'
+import { createClient, FunctionRegion } from '@supabase/supabase-js'
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../config.js'
 import {
   normalizeUsername,
+  normalizeEmail,
+  validateEmail,
   validateSignUp,
   resizeImage,
   readLocalResults,
@@ -23,6 +25,7 @@ function explain(error) {
   if (/password should be at least/i.test(msg)) return 'La contraseña tiene que tener al menos 6 caracteres.'
   if (/already linked|identity.*exists|identity_already_exists/i.test(msg))
     return 'Esa cuenta de Google ya está usada en otra cuenta.'
+  if (/manual linking/i.test(msg)) return 'Todavía no se puede vincular Google. Probá más tarde.'
   if (/different from the old/i.test(msg)) return 'La contraseña nueva tiene que ser distinta de la actual.'
   if (/fetch|network/i.test(msg)) return 'Sin conexión. Revisá internet y probá de nuevo.'
   return msg || 'Algo salió mal. Probá de nuevo.'
@@ -84,10 +87,74 @@ export async function signInWithGoogle() {
 export async function authInfo() {
   const { data } = await sb.auth.getUser()
   const ids = data.user?.identities ?? []
+  const google = ids.find((i) => i.provider === 'google')
   return {
     password: ids.some((i) => i.provider === 'email'),
-    google: ids.some((i) => i.provider === 'google'),
+    google: Boolean(google),
+    googleEmail: google?.identity_data?.email ?? null,
   }
+}
+
+/** Suma Google a la cuenta actual, para después poder entrar con cualquiera de los dos. */
+export async function linkGoogle() {
+  check(await sb.auth.linkIdentity({ provider: 'google', options: { redirectTo: backHere() } }))
+}
+
+// ---------- Servidor (Edge Function "cuenta", la misma del Trucazo) ----------
+async function server(op, payload = {}) {
+  const { data, error } = await sb.functions.invoke('cuenta', { body: { op, ...payload }, region: FunctionRegion.UsWest2 })
+  if (error) {
+    let msg = error.message
+    try {
+      msg = (await error.context.json()).error ?? msg
+    } catch {
+      /* respuesta sin JSON */
+    }
+    throw new Error(explain({ message: msg }))
+  }
+  return data
+}
+
+// ---------- Mail de la cuenta (confirmado con código) ----------
+/** Mi mail (solo lo ve el dueño) y si está confirmado. email '' si no cargó ninguno. */
+export async function getMyEmail(userId) {
+  const row = check(await sb.from('account_emails').select('email, verified').eq('user_id', userId).maybeSingle())
+  return { email: row?.email ?? '', verified: Boolean(row?.verified) }
+}
+/** Manda un código para cargar o cambiar el mail de mi cuenta. */
+export async function sendEmailCode(rawEmail) {
+  const email = normalizeEmail(rawEmail)
+  if (!email) throw new Error('Escribí tu mail.')
+  const invalid = validateEmail(email)
+  if (invalid) throw new Error(invalid)
+  await server('email_code', { email })
+  return email
+}
+/** Con el código, el mail queda guardado y confirmado. */
+export async function confirmEmail(email, code) {
+  await server('email_verify', { email: normalizeEmail(email), code })
+  return { email: normalizeEmail(email), verified: true }
+}
+
+// ---------- Perfil del Sudokazo ----------
+/** Biografía y redes de tu perfil (las ve todo el mundo). */
+export async function updateMyBio(userId, { bio, links }) {
+  return check(
+    await sb.from('profiles').update({ sudoku_bio: bio || null, sudoku_links: links }).eq('id', userId).select().single()
+  )
+}
+/** Perfil privado: tus estadísticas por nivel solo las ves vos. */
+export async function setPrivate(userId, on) {
+  return check(await sb.from('profiles').update({ sudoku_private: on }).eq('id', userId).select().single())
+}
+
+// ---------- Ayuda (van a las mismas tablas del Trucazo, marcados como del Sudokazo) ----------
+export async function sendReport(message, context = {}) {
+  const user = (await sb.auth.getUser()).data.user
+  check(await sb.from('truco_reports').insert({ user_id: user?.id, message: message.trim(), context, game: 'sudokazo' }))
+}
+export async function sendContact({ firstName, lastName, email, message }) {
+  check(await sb.rpc('sudokazo_send_contact', { p_first: firstName, p_last: lastName, p_email: email, p_message: message }))
 }
 
 export async function getProfile(userId) {
@@ -113,11 +180,10 @@ export async function uploadAvatar(userId, file) {
   return check(await sb.from('profiles').update({ avatar_url: url }).eq('id', userId).select().single())
 }
 
-export async function changePassword(username, current, next) {
-  // Confirmamos la contraseña actual antes de cambiarla
-  const { error } = await sb.auth.signInWithPassword({ email: toEmail(username), password: current })
-  if (error) throw new Error('La contraseña actual no es correcta.')
-  check(await sb.auth.updateUser({ password: next }))
+/** Cambia la contraseña: el servidor comprueba la actual, la cambia y avisa por mail (si tiene uno confirmado). */
+export async function changePassword(_username, current, next) {
+  if (next.length < 6) throw new Error('La contraseña nueva tiene que tener al menos 6 caracteres.')
+  await server('password_change', { current, next })
 }
 
 export async function saveResult(userId, level, { seconds, errors, hintsUsed, created_at }) {

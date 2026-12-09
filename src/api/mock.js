@@ -107,7 +107,39 @@ export async function signInWithGoogle() {
   throw new Error('En el modo de prueba no se puede entrar con Google.')
 }
 export async function authInfo() {
-  return { password: true, google: false }
+  return { password: true, google: false, googleEmail: null }
+}
+export async function linkGoogle() {
+  throw new Error('En el modo de prueba no se puede vincular Google.')
+}
+export async function getMyEmail() {
+  return { email: '', verified: false }
+}
+export async function sendEmailCode() {
+  throw new Error('En el modo de prueba no se mandan mails.')
+}
+export async function confirmEmail() {
+  throw new Error('En el modo de prueba no se mandan mails.')
+}
+export async function updateMyBio(id, { bio, links }) {
+  await net()
+  const d = db()
+  Object.assign(d.profiles[id], { sudoku_bio: bio || null, sudoku_links: links })
+  save(d)
+  return d.profiles[id]
+}
+export async function setPrivate(id, on) {
+  await net()
+  const d = db()
+  d.profiles[id].sudoku_private = on
+  save(d)
+  return d.profiles[id]
+}
+export async function sendReport() {
+  await net()
+}
+export async function sendContact() {
+  await net()
 }
 
 export async function changePassword(username, current, next) {

@@ -4,6 +4,7 @@ import { displayName } from '../api/shared.js'
 import { formatPoints, rankForPoints } from '../levels.js'
 import { isNetworkError } from '../offline.js'
 import Avatar from './Avatar.jsx'
+import { playerRowProps, useOpenPlayer } from './PlayerProfile.jsx'
 
 const CACHE_KEY = 'sudoku.cache.points-ranking'
 const readCache = () => {
@@ -19,6 +20,7 @@ export default function PointsRanking({ profile, version = 0 }) {
   const [rows, setRows] = useState(readCache)
   const [stale, setStale] = useState(false)
   const [error, setError] = useState('')
+  const openPlayer = useOpenPlayer()
 
   useEffect(() => {
     let alive = true
@@ -62,7 +64,7 @@ export default function PointsRanking({ profile, version = 0 }) {
           {rows.map((r, i) => {
             const rank = rankForPoints(Number(r.points))
             return (
-              <li key={r.user_id} className={`row ${r.user_id === profile.id ? 'is-me' : ''}`}>
+              <li key={r.user_id} className={`row is-player ${r.user_id === profile.id ? 'is-me' : ''}`} {...playerRowProps(openPlayer, r.user_id)}>
                 <span className={`pos pos-${i + 1}`}>{i + 1}</span>
                 <span className="who">
                   <Avatar profile={r} size={34} />

@@ -4,6 +4,10 @@ import * as api from '@api'
 import App from './App.jsx'
 import './styles.css'
 import { registerSW } from 'virtual:pwa-register'
+import { captureInstallPrompt, lockZoomWhenInstalled } from './pwa.js'
+
+captureInstallPrompt()
+lockZoomWhenInstalled()
 
 // La app queda guardada en el celular. Cada vez que se vuelve a ella (o cada hora)
 // se fija si hay una versión nueva; si la hay, la instala y recarga sola.

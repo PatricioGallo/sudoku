@@ -12,6 +12,9 @@ import Profile from './components/Profile.jsx'
 import Logo from './components/Logo.jsx'
 import Avatar from './components/Avatar.jsx'
 import Demo from './components/Demo.jsx'
+import Settings from './components/Settings.jsx'
+import Contact from './components/Contact.jsx'
+import PlayerProfile, { PlayerContext } from './components/PlayerProfile.jsx'
 
 /** Si Google o Supabase devolvieron un error en la dirección, lo toma y limpia la dirección. */
 function takeAuthError() {
@@ -28,7 +31,8 @@ const authError = takeAuthError()
 export default function App() {
   const [user, setUser] = useState(undefined) // undefined = cargando
   const [profile, setProfile] = useState(null)
-  const [view, setView] = useState('menu') // menu | game | profile
+  const [view, setView] = useState('menu') // menu | game | profile | settings | contact
+  const [playerId, setPlayerId] = useState(null) // perfil de otro jugador abierto
   const [game, setGame] = useState(null) // partida actual con su progreso
   const [pendingLevel, setPendingLevel] = useState(null) // pedir confirmación
   const [online, setOnline] = useState(!isOffline())
@@ -36,7 +40,7 @@ export default function App() {
   const [dataVersion, setDataVersion] = useState(0) // refresca rankings al sincronizar
   const [generating, setGenerating] = useState(null) // nivel que se está armando
   const [statsVersion, setStatsVersion] = useState(0)
-  // Sin cuenta: 'login' | 'demo' (partida de prueba) | 'signup' (terminó la prueba y quiere registrarse)
+  // Sin cuenta: 'login' | 'demo' (partida de prueba) | 'signup' (terminó la prueba y quiere registrarse) | 'contact'
   const [guest, setGuest] = useState('login')
   const stats = useStats(user?.id, dataVersion + statsVersion)
 
@@ -142,17 +146,25 @@ export default function App() {
   if (user === undefined || (user && !profile)) return <Splash />
   if (!user) {
     if (guest === 'demo') return <Demo onExit={() => setGuest('login')} onSignup={() => setGuest('signup')} />
+    if (guest === 'contact')
+      return (
+        <div className="screen">
+          <Contact onBack={() => setGuest('login')} />
+        </div>
+      )
     return (
       <Login
         key={guest}
         initialError={authError}
         startMode={guest === 'signup' ? 'signup' : 'login'}
         onDemo={() => setGuest('demo')}
+        onContact={() => setGuest('contact')}
       />
     )
   }
 
   return (
+    <PlayerContext.Provider value={setPlayerId}>
     <div className="screen app">
       <header className="topbar">
         <button className="brand" onClick={goMenu} aria-label="Ir al inicio">
@@ -160,7 +172,7 @@ export default function App() {
           <span className="wordmark">Sudokazo</span>
         </button>
         <button
-          className={view === 'profile' ? 'me is-active' : 'me'}
+          className={['profile', 'settings', 'contact'].includes(view) ? 'me is-active' : 'me'}
           onClick={() => setView('profile')}
           aria-label="Mi perfil"
         >
@@ -189,7 +201,17 @@ export default function App() {
           onExit={goMenu}
         />
       ) : view === 'profile' ? (
-        <Profile profile={profile} stats={stats} onChange={updateProfile} onBack={() => setView(inProgress ? 'game' : 'menu')} />
+        <Profile
+          profile={profile}
+          stats={stats}
+          onChange={updateProfile}
+          onSettings={() => setView('settings')}
+          onBack={() => setView(inProgress ? 'game' : 'menu')}
+        />
+      ) : view === 'settings' ? (
+        <Settings profile={profile} onProfile={updateProfile} onBack={() => setView('profile')} onContact={() => setView('contact')} />
+      ) : view === 'contact' ? (
+        <Contact profile={profile} onBack={() => setView('settings')} />
       ) : (
         <Menu key={dataVersion} profile={profile} stats={stats} current={inProgress} onResume={() => setView('game')} onStart={requestNew} />
       )}
@@ -232,7 +254,10 @@ export default function App() {
           </div>
         </div>
       )}
+
+      {playerId && <PlayerProfile userId={playerId} me={userId} onClose={() => setPlayerId(null)} />}
     </div>
+    </PlayerContext.Provider>
   )
 }
 
