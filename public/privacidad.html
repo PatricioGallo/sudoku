@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#2A1B14" />
+    <link rel="icon" href="./favicon.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap"
+      rel="stylesheet"
+    />
+    <title>Privacidad · Sudokazo</title>
+    <style>
+      :root {
+        --wood: #2a1b14;
+        --brass: #c9a24b;
+        --brass-2: #e3c478;
+        --cream: #fff6e5;
+        --text: #f7ecd9;
+        --text-dim: #c9b89c;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--wood) linear-gradient(180deg, #3a271d, #1d130e);
+        background-attachment: fixed;
+        color: var(--text);
+        font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+        font-size: 1.02rem;
+        line-height: 1.6;
+      }
+      main { max-width: 680px; margin: 0 auto; padding: 28px 16px 48px; }
+      h1, h2 { font-family: 'Alfa Slab One', serif; font-weight: 400; line-height: 1.2; }
+      h1 { margin: 8px 0 4px; font-size: 2.2rem; color: var(--cream); text-shadow: 3px 3px 0 #c23a2e; }
+      h2 { margin: 28px 0 6px; font-size: 1.2rem; color: var(--brass-2); }
+      p, li { color: var(--text); }
+      .muted { color: var(--text-dim); font-size: 0.92rem; }
+      a { color: var(--brass-2); }
+      section { padding: 4px 18px 14px; margin-top: 14px; border-radius: 18px; background: rgb(0 0 0 / 0.25); box-shadow: inset 0 0 0 1px rgb(201 162 75 / 0.25); }
+      ul { padding-left: 20px; }
+      .back { display: inline-block; margin-bottom: 6px; font-weight: 700; text-decoration: none; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a class="back" href="./">‹ Volver al Sudokazo</a>
+      <h1>Privacidad</h1>
+      <p class="muted">Última actualización: 9 de diciembre de 2026</p>
+      <p>
+        Sudokazo (<a href="https://elsudokazo.com">elsudokazo.com</a>) es un juego de sudoku con ranking. Esta página explica
+        qué datos guardamos, para qué y qué podés hacer con ellos.
+      </p>
+
+      <section>
+        <h2>Qué datos guardamos</h2>
+        <ul>
+          <li><b>Tu cuenta:</b> usuario, nombre, apellido y, si lo cargás, un mail para recuperar la contraseña.</li>
+          <li>
+            <b>Si entrás con Google:</b> tu nombre, tu mail y tu foto de perfil de Google. No accedemos a tus contactos,
+            correos, archivos ni a ninguna otra cosa de tu cuenta de Google.
+          </li>
+          <li><b>Tu perfil:</b> la foto que subas, y la descripción y las redes que cargues.</li>
+          <li>
+            <b>El juego:</b> cada partida que resolvés (nivel, tiempo, errores y pistas usadas), y con eso tus puntos, tu rango
+            y tu posición en el ranking.
+          </li>
+          <li>
+            <b>En tu dispositivo:</b> la partida que tenés a medias, las que jugaste sin conexión hasta que se suben, y la
+            partida de prueba sin cuenta. Esto queda solo en tu celular o compu.
+          </li>
+          <li><b>Contacto:</b> si nos escribís, tu nombre, apellido, mail y mensaje, para poder responderte.</li>
+          <li>
+            <b>Reportes de errores:</b> si nos mandás uno, tu mensaje y datos técnicos del dispositivo (tipo de navegador,
+            tamaño de pantalla e idioma), para poder encontrar el problema.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Para qué los usamos</h2>
+        <ul>
+          <li>Para que puedas entrar, guardar tus tiempos y tener tu perfil, rango y ranking.</li>
+          <li>Para mostrar tu nombre, foto, rango y tiempos a los otros jugadores en el ranking y en tu perfil.</li>
+          <li>Para responder tus mensajes y arreglar los errores que nos reportes.</li>
+        </ul>
+        <p>No mostramos publicidad, no vendemos tus datos y no los compartimos con nadie para fines comerciales.</p>
+      </section>
+
+      <section>
+        <h2>Quién puede ver qué</h2>
+        <ul>
+          <li>
+            Tu nombre, usuario, foto, rango, puntos, descripción y redes los ve cualquier jugador. Tus tiempos aparecen en el
+            ranking.
+          </li>
+          <li>
+            Con <b>Perfil privado</b>, tus estadísticas y niveles no se muestran en tu perfil a los demás. Tus tiempos siguen
+            apareciendo en el ranking.
+          </li>
+          <li>Tu mail nunca se muestra a otros jugadores.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Dónde se guardan</h2>
+        <p>
+          Los datos se guardan en <a href="https://supabase.com" target="_blank" rel="noreferrer">Supabase</a>, el servicio
+          que usamos como base de datos y para las cuentas. La misma cuenta se usa también en
+          <a href="https://eltrucazo.com" target="_blank" rel="noreferrer">Trucazo</a>, otro juego del mismo autor: los mails
+          de códigos y avisos de la cuenta llegan con su nombre.
+        </p>
+      </section>
+
+      <section>
+        <h2>Tus derechos</h2>
+        <p>
+          Podés cambiar tus datos y tu privacidad desde <b>Configuración</b> en la app. Si querés ver todos tus datos o
+          borrar tu cuenta, escribinos desde el <a href="./?contacto">formulario de contacto</a> y lo hacemos.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

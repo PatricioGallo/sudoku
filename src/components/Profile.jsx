@@ -62,13 +62,17 @@ export default function Profile({ profile, stats, statsVersion = 0, onChange, on
       <button className="btn btn-ghost" onClick={onSettings}>
         <Icon name="gear" size={20} /> Configuración
       </button>
-      {onContact && (
-        <p className="credits">
-          <button type="button" className="link-btn" onClick={onContact}>
-            Contacto
-          </button>
-        </p>
-      )}
+      <p className="credits">
+        <a href="./privacidad.html">Privacidad</a>
+        {onContact && (
+          <>
+            {' · '}
+            <button type="button" className="link-btn" onClick={onContact}>
+              Contacto
+            </button>
+          </>
+        )}
+      </p>
       {ranksOpen && <RanksDialog stats={stats} onClose={() => setRanksOpen(false)} />}
       {sharing && <ShareSheet stats={stats} onClose={() => setSharing(false)} />}
     </main>

@@ -28,10 +28,19 @@ function takeAuthError() {
 }
 const authError = takeAuthError()
 
+/** ¿Pidió abrir el contacto (?contacto, desde la página de privacidad)? Lo saca de la dirección. */
+function takeContactLink() {
+  const params = new URLSearchParams(window.location.search)
+  if (!params.has('contacto')) return false
+  window.history.replaceState(null, '', window.location.pathname)
+  return true
+}
+const wantsContact = takeContactLink()
+
 export default function App() {
   const [user, setUser] = useState(undefined) // undefined = cargando
   const [profile, setProfile] = useState(null)
-  const [view, setView] = useState('menu') // menu | game | profile | settings | contact | player
+  const [view, setView] = useState(wantsContact ? 'contact' : 'menu') // menu | game | profile | settings | contact | player
   const [player, setPlayer] = useState(null) // perfil de otro jugador: { id, back }
   const [contactBack, setContactBack] = useState('profile')
   const [game, setGame] = useState(null) // partida actual con su progreso
@@ -42,7 +51,7 @@ export default function App() {
   const [generating, setGenerating] = useState(null) // nivel que se está armando
   const [statsVersion, setStatsVersion] = useState(0)
   // Sin cuenta: 'login' | 'demo' (partida de prueba) | 'signup' (terminó la prueba y quiere registrarse) | 'contact'
-  const [guest, setGuest] = useState('login')
+  const [guest, setGuest] = useState(wantsContact ? 'contact' : 'login')
   const stats = useStats(user?.id, dataVersion + statsVersion)
 
   // Sin conexión, la sesión puede no validarse: seguimos con el último perfil usado
@@ -73,7 +82,7 @@ export default function App() {
   useEffect(() => {
     if (!userId) {
       setProfile(null)
-      setView('menu')
+      if (user !== undefined) setView('menu') // al cerrar sesión (no al cargar: puede venir de ?contacto)
       setGame(null)
       return
     }

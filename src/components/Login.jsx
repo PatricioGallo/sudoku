@@ -109,11 +109,17 @@ export default function Login({ initialError = '', startMode = 'login', onDemo, 
         </div>
       )}
 
-      {onContact && (
-        <button type="button" className="link-btn login-contact" onClick={onContact}>
-          Contacto
-        </button>
-      )}
+      <p className="credits login-footer">
+        {onContact && (
+          <>
+            <button type="button" className="link-btn" onClick={onContact}>
+              Contacto
+            </button>
+            {' · '}
+          </>
+        )}
+        <a href="./privacidad.html">Privacidad</a>
+      </p>
     </div>
   )
 }
