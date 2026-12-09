@@ -3,21 +3,25 @@ import { formatTime } from '../format.js'
 import Ranking from './Ranking.jsx'
 import PointsRanking from './PointsRanking.jsx'
 import InstallBanner from './InstallBanner.jsx'
+import RanksDialog from './RanksDialog.jsx'
+import { useState } from 'react'
 import { progressPercent } from '../progress.js'
 import { LEVEL_ORDER, SCORING, formatPoints, isUnlocked, rankOf, totalPoints, unlockProgress } from '../levels.js'
 
 export default function Menu({ profile, stats, current, onResume, onStart }) {
   const rank = rankOf(stats)
   const points = totalPoints(stats)
+  const [ranksOpen, setRanksOpen] = useState(false)
 
   return (
     <main className="menu">
       <h2 className="greeting">
         Hola, {profile.first_name || profile.username}. ¿Qué nivel jugás hoy?
       </h2>
-      <span className={`rank-badge rk-${rank.id} rank-inline`}>
-        Rango {rank.label}, {formatPoints(points)} pts
-      </span>
+      <button className={`rank-badge rk-${rank.id} rank-inline rank-button`} onClick={() => setRanksOpen(true)}>
+        Rango {rank.label}, {formatPoints(points)} pts <span aria-hidden="true">›</span>
+      </button>
+      {ranksOpen && <RanksDialog stats={stats} onClose={() => setRanksOpen(false)} />}
 
       <InstallBanner />
 

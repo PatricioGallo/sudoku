@@ -301,7 +301,7 @@ function Privacy({ profile, onProfile }) {
       <h3>Privacidad</h3>
       <Switch
         label="Perfil privado"
-        hint="En tu perfil, tus niveles (partidas ganadas y mejores tiempos) solo los ves vos. Tu nombre, foto, rango y puntos se siguen viendo, y tus tiempos siguen apareciendo en el ranking."
+        hint="En tu perfil, tus estadísticas y niveles (partidas resueltas y mejores tiempos) solo los ves vos. Tu nombre, foto, rango y puntos se siguen viendo, y tus tiempos siguen apareciendo en el ranking."
         checked={Boolean(profile.sudoku_private)}
         disabled={busy}
         onChange={(on) => run(async () => onProfile(await api.setPrivate(profile.id, on)))}

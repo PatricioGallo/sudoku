@@ -89,9 +89,9 @@ export function nextRank(stats) {
 export const formatPoints = (n) => Number(n).toLocaleString('es-AR')
 
 // ---------- Estadísticas ----------
-/** Agrupa las partidas por nivel (mejor tiempo, ganadas, puntos) y suma el total. */
+/** Agrupa las partidas por nivel (mejor tiempo, ganadas, puntos) y suma los totales. */
 export function buildStats(results) {
-  const stats = { levels: {}, points: 0 }
+  const stats = { levels: {}, points: 0, wins: 0, clean: 0, noHints: 0 }
   for (const r of results) {
     const p = pointsFor(r).points
     const s = (stats.levels[r.level] ??= { best: r.seconds, wins: 0, points: 0 })
@@ -99,6 +99,9 @@ export function buildStats(results) {
     s.points += p
     if (r.seconds < s.best) s.best = r.seconds
     stats.points += p
+    stats.wins++
+    if (!r.errors) stats.clean++
+    if (!r.hints_used) stats.noHints++
   }
   return stats
 }

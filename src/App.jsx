@@ -31,8 +31,9 @@ const authError = takeAuthError()
 export default function App() {
   const [user, setUser] = useState(undefined) // undefined = cargando
   const [profile, setProfile] = useState(null)
-  const [view, setView] = useState('menu') // menu | game | profile | settings | contact
-  const [playerId, setPlayerId] = useState(null) // perfil de otro jugador abierto
+  const [view, setView] = useState('menu') // menu | game | profile | settings | contact | player
+  const [player, setPlayer] = useState(null) // perfil de otro jugador: { id, back }
+  const [contactBack, setContactBack] = useState('profile')
   const [game, setGame] = useState(null) // partida actual con su progreso
   const [pendingLevel, setPendingLevel] = useState(null) // pedir confirmación
   const [online, setOnline] = useState(!isOffline())
@@ -137,6 +138,14 @@ export default function App() {
     saveProgress(userId, g)
   }
 
+  // Tocar a un jugador en un ranking: su perfil (el tuyo, si sos vos). "Volver" regresa a donde estabas.
+  const openPlayer = (id) => {
+    if (id === userId) return setView('profile')
+    setPlayer({ id, back: view === 'player' ? player?.back ?? 'menu' : view })
+    setView('player')
+    window.scrollTo(0, 0)
+  }
+
   const goMenu = () => {
     if (game?.won) setGame(null)
     setView('menu')
@@ -164,7 +173,7 @@ export default function App() {
   }
 
   return (
-    <PlayerContext.Provider value={setPlayerId}>
+    <PlayerContext.Provider value={openPlayer}>
     <div className="screen app">
       <header className="topbar">
         <button className="brand" onClick={goMenu} aria-label="Ir al inicio">
@@ -205,13 +214,17 @@ export default function App() {
           profile={profile}
           stats={stats}
           onChange={updateProfile}
+          statsVersion={dataVersion + statsVersion}
           onSettings={() => setView('settings')}
+          onContact={() => (setContactBack('profile'), setView('contact'))}
           onBack={() => setView(inProgress ? 'game' : 'menu')}
         />
+      ) : view === 'player' && player ? (
+        <PlayerProfile key={player.id} userId={player.id} onBack={() => setView(player.back)} />
       ) : view === 'settings' ? (
-        <Settings profile={profile} onProfile={updateProfile} onBack={() => setView('profile')} onContact={() => setView('contact')} />
+        <Settings profile={profile} onProfile={updateProfile} onBack={() => setView('profile')} onContact={() => (setContactBack('settings'), setView('contact'))} />
       ) : view === 'contact' ? (
-        <Contact profile={profile} onBack={() => setView('settings')} />
+        <Contact profile={profile} onBack={() => setView(contactBack)} />
       ) : (
         <Menu key={dataVersion} profile={profile} stats={stats} current={inProgress} onResume={() => setView('game')} onStart={requestNew} />
       )}
@@ -255,7 +268,6 @@ export default function App() {
         </div>
       )}
 
-      {playerId && <PlayerProfile userId={playerId} me={userId} onClose={() => setPlayerId(null)} />}
     </div>
     </PlayerContext.Provider>
   )

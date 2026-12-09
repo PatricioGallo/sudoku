@@ -1402,23 +1402,9 @@ html { background: var(--night); }
 .social-link span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 22ch; }
 .profile-settings-btn { margin-top: 10px; display: inline-flex; align-items: center; gap: 6px; }
 
-/* Perfil de otro jugador (desde el ranking) */
+/* Filas del ranking que llevan al perfil del jugador */
 .row.is-player { cursor: pointer; }
 .row.is-player:focus-visible { outline: 2px solid var(--saffron); outline-offset: -2px; }
-.player-sheet {
-  position: relative;
-  max-height: calc(100dvh - var(--safe-t) - var(--safe-b) - 32px);
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding: 22px 18px 18px;
-  background: linear-gradient(160deg, var(--felt), var(--felt-2));
-  color: var(--text);
-}
-.player-close { position: absolute; top: 10px; right: 10px; color: var(--text-dim); }
-.player-sheet .profile-hero h2 { margin-top: 8px; }
-.player-private { display: flex; align-items: center; gap: 8px; margin: 0; padding: 12px 14px; border-radius: 14px; background: rgb(0 0 0 / 0.25); color: var(--text-dim); line-height: 1.35; }
 
 /* Contacto */
 .contact-page { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 480px; margin: 0 auto; }
@@ -1426,3 +1412,101 @@ html { background: var(--night); }
 .contact-page textarea { min-height: 140px; }
 .contact-count { align-self: flex-end; margin-top: -6px; }
 .contact-sent { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+
+/* ============================================================
+   Perfil como en el Trucazo: encabezado, rango, estadísticas, invitar
+   ============================================================ */
+.center { text-align: center; }
+.profile-photo { align-self: center; margin-top: 4px; }
+.profile-photo .avatar { box-shadow: 0 0 0 4px var(--night), 0 0 0 7px var(--saffron); }
+.photo-btn { cursor: pointer; }
+.player-head { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-top: -4px; }
+.player-head .page-title { line-height: 1.15; }
+.player-sub { margin: 0; }
+.profile > .form-ok, .profile > .form-error { align-self: center; }
+
+.rank-panel {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 4px 14px;
+  width: 100%;
+  font: inherit;
+  color: var(--text);
+  text-align: left;
+}
+button.rank-panel { cursor: pointer; }
+button.rank-panel:active { transform: scale(0.99); }
+.rank-medal {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: var(--c);
+  color: var(--c-text, var(--ink));
+  box-shadow: inset 0 0 0 2px var(--c-ring, rgb(0 0 0 / 0.15)), 0 6px 14px rgb(0 0 0 / 0.35);
+}
+.rank-medal .icon { vertical-align: 0; }
+.rank-info { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.rank-name { font-family: 'Alfa Slab One', serif; font-weight: 400; font-size: 1.25rem; color: var(--cream); }
+.rank-points { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-weight: 800; color: var(--brass-2); }
+.rank-more { font-size: 1.8rem; line-height: 1; color: var(--text-dim); }
+.world-chip { display: inline-flex; align-items: center; gap: 5px; width: fit-content; padding: 1px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; background: rgb(255 255 255 / 0.08); color: var(--text); white-space: nowrap; }
+.world-chip .icon { vertical-align: 0; color: var(--brass-2); }
+.level-bar { display: block; height: 7px; margin: 3px 0 1px; border-radius: 4px; background: rgb(0 0 0 / 0.35); overflow: hidden; }
+.level-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--brass), var(--brass-2)); transform-origin: left; }
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 12px;
+  border-radius: 20px;
+  background: rgb(0 0 0 / 0.25);
+  border: 1px solid rgb(201 162 75 / 0.22);
+}
+.stats-grid.is-private { display: block; padding: 18px; }
+.stats-grid.is-private p { margin: 0; }
+.stat { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 8px 4px; border-radius: 14px; background: rgb(255 255 255 / 0.05); text-align: center; min-width: 0; }
+.stat b { font-family: 'Alfa Slab One', serif; font-weight: 400; font-size: 1.3rem; color: var(--cream); overflow-wrap: anywhere; }
+.stat span { font-size: 0.75rem; font-weight: 700; color: var(--text-dim); }
+
+.profile-invite { display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px 16px; border: 0; border-radius: 16px; background: var(--brass); color: var(--ink); font: inherit; text-align: left; cursor: pointer; box-shadow: 0 4px 0 #8f6f27; }
+.profile-invite > span:nth-child(2) { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.profile-invite b { font-size: 1.05rem; }
+.profile-invite > span:last-child { font-size: 1.6rem; line-height: 1; }
+.profile-invite .icon { vertical-align: 0; }
+.profile > .btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.credits { margin: 4px 0 0; text-align: center; }
+
+/* Modales oscuros (rangos, invitar) */
+.dark-dialog {
+  position: relative;
+  max-height: calc(100dvh - var(--safe-t) - var(--safe-b) - 32px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px 18px 18px;
+  background: linear-gradient(160deg, var(--felt), var(--felt-2));
+  color: var(--text);
+}
+.dark-dialog h3 { margin: 0; font-family: 'Alfa Slab One', serif; font-weight: 400; font-size: 1.35rem; color: var(--brass-2); }
+.dark-dialog p { margin: 0; }
+.dialog-close { position: absolute; top: 10px; right: 10px; color: var(--text-dim); }
+.ranks-dialog .rank-badge { align-self: flex-start; margin: 0; }
+.ranks-dialog .points-total { margin: 0; }
+.share-sheet { align-items: center; text-align: center; }
+.share-icon { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: rgb(0 0 0 / 0.25); color: var(--brass-2); }
+.share-icon .icon { vertical-align: 0; }
+.invite-link { display: flex; align-items: center; gap: 8px; width: 100%; padding: 6px 6px 6px 14px; border-radius: 14px; background: var(--cream-2); color: var(--ink); border: 2px dashed rgb(0 0 0 / 0.15); }
+.invite-link > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; font-weight: 700; font-size: 0.95rem; }
+.invite-link .btn { flex: none; background: var(--cream); color: var(--ink); display: inline-flex; gap: 6px; align-items: center; }
+.invite-actions { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; width: 100%; }
+.invite-actions .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; }
+.btn-whatsapp { background: #25d366; color: #0b3d20; box-shadow: 0 4px 0 #128c47; }
+
+/* Rango tocable en el inicio */
+.rank-button { cursor: pointer; font: inherit; font-size: 0.85rem; font-weight: 800; border: 0; }
+.rank-button span { margin-left: 2px; }
