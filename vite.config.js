@@ -13,8 +13,8 @@ export default defineConfig(({ mode }) => ({
       injectRegister: false, // se registra en main.jsx para buscar actualizaciones al volver a la app
       includeAssets: ['favicon.png', 'apple-touch-icon.png'],
       manifest: {
-        name: 'Sudoku',
-        short_name: 'Sudoku',
+        name: 'Sudokazo',
+        short_name: 'Sudokazo',
         description: 'Sudoku con ranking global',
         lang: 'es',
         start_url: './',

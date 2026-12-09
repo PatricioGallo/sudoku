@@ -157,7 +157,7 @@ export default function App() {
       <header className="topbar">
         <button className="brand" onClick={goMenu} aria-label="Ir al inicio">
           <Logo size="small" />
-          <span className="wordmark">Sudoku</span>
+          <span className="wordmark">Sudokazo</span>
         </button>
         <button
           className={view === 'profile' ? 'me is-active' : 'me'}

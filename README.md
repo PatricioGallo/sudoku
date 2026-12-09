@@ -1,4 +1,6 @@
-# sudoku
+# Sudokazo
+
+https://elsudokazo.com
 
 App de sudoku en React + Vite.
 

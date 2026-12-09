@@ -27,7 +27,7 @@ export default function Demo({ onExit, onSignup }) {
       <header className="topbar">
         <button className="brand" onClick={onExit} aria-label="Volver al inicio">
           <Logo size="small" />
-          <span className="wordmark">Sudoku</span>
+          <span className="wordmark">Sudokazo</span>
         </button>
         <button className="btn-text demo-signup" onClick={onSignup}>
           Crear cuenta
