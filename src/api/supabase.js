@@ -21,6 +21,8 @@ function explain(error) {
   if (/invalid login credentials/i.test(msg)) return 'Usuario o contraseña incorrectos.'
   if (/already registered|already exists/i.test(msg)) return 'Ese usuario ya existe. Elegí otro.'
   if (/password should be at least/i.test(msg)) return 'La contraseña tiene que tener al menos 6 caracteres.'
+  if (/already linked|identity.*exists|identity_already_exists/i.test(msg))
+    return 'Esa cuenta de Google ya está usada en otra cuenta.'
   if (/different from the old/i.test(msg)) return 'La contraseña nueva tiene que ser distinta de la actual.'
   if (/fetch|network/i.test(msg)) return 'Sin conexión. Revisá internet y probá de nuevo.'
   return msg || 'Algo salió mal. Probá de nuevo.'
@@ -67,6 +69,25 @@ export async function signUp({ username: raw, password, firstName = '', lastName
 
 export async function signOut() {
   await sb.auth.signOut()
+}
+
+// ---------- Google ----------
+// Vuelve a la misma página de la app (sirve igual publicada que en pruebas locales)
+const backHere = () => window.location.origin + window.location.pathname
+
+/** Entrar (o crear la cuenta) con Google: lleva a la pantalla de Google y vuelve logueado. */
+export async function signInWithGoogle() {
+  check(await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: backHere() } }))
+}
+
+/** Cómo entra esta cuenta: con contraseña, con Google o con los dos. */
+export async function authInfo() {
+  const { data } = await sb.auth.getUser()
+  const ids = data.user?.identities ?? []
+  return {
+    password: ids.some((i) => i.provider === 'email'),
+    google: ids.some((i) => i.provider === 'google'),
+  }
 }
 
 export async function getProfile(userId) {

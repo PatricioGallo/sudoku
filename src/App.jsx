@@ -12,6 +12,18 @@ import Profile from './components/Profile.jsx'
 import Logo from './components/Logo.jsx'
 import Avatar from './components/Avatar.jsx'
 
+/** Si Google o Supabase devolvieron un error en la dirección, lo toma y limpia la dirección. */
+function takeAuthError() {
+  const params = new URLSearchParams(window.location.search + '&' + window.location.hash.slice(1))
+  const desc = params.get('error_description') || params.get('error')
+  if (!desc) return ''
+  window.history.replaceState(null, '', window.location.pathname)
+  const msg = desc.replace(/\+/g, ' ')
+  if (/access_denied|cancel/i.test(msg)) return ''
+  return 'No se pudo entrar con Google. Probá de nuevo.'
+}
+const authError = takeAuthError()
+
 export default function App() {
   const [user, setUser] = useState(undefined) // undefined = cargando
   const [profile, setProfile] = useState(null)
@@ -124,7 +136,7 @@ export default function App() {
 
   if (!api.configured) return <SetupNeeded />
   if (user === undefined || (user && !profile)) return <Splash />
-  if (!user) return <Login />
+  if (!user) return <Login initialError={authError} />
 
   return (
     <div className="screen app">

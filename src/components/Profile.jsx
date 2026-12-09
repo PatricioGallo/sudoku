@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import * as api from '@api'
 import Avatar from './Avatar.jsx'
 import { cacheProfile } from '../offline.js'
@@ -12,6 +12,11 @@ export default function Profile({ profile, stats, onChange, onBack }) {
   const [pw, setPw] = useState({ current: '', next: '', repeat: '' })
   const [status, setStatus] = useState({}) // { photo|names|password: {ok|error, text} }
   const [busy, setBusy] = useState('')
+  // Quien entra solo con Google no tiene contraseña: no se muestra "Cambiar contraseña"
+  const [hasPassword, setHasPassword] = useState(true)
+  useEffect(() => {
+    api.authInfo().then((a) => setHasPassword(a.password)).catch(() => {})
+  }, [])
   const rank = rankOf(stats)
   const points = totalPoints(stats)
   const next = nextRank(stats)
@@ -174,46 +179,48 @@ export default function Profile({ profile, stats, onChange, onBack }) {
         </button>
       </form>
 
-      <form className="panel" onSubmit={savePassword}>
-        <h3>Cambiar contraseña</h3>
-        <input type="text" autoComplete="username" value={profile.username} readOnly hidden />
-        <label className="field">
-          <span>Contraseña actual</span>
-          <input
-            type="password"
-            value={pw.current}
-            onChange={(e) => setPw((p) => ({ ...p, current: e.target.value }))}
-            autoComplete="current-password"
-            required
-          />
-        </label>
-        <label className="field">
-          <span>Contraseña nueva</span>
-          <input
-            type="password"
-            value={pw.next}
-            onChange={(e) => setPw((p) => ({ ...p, next: e.target.value }))}
-            autoComplete="new-password"
-            minLength={6}
-            required
-          />
-        </label>
-        <label className="field">
-          <span>Repetí la nueva</span>
-          <input
-            type="password"
-            value={pw.repeat}
-            onChange={(e) => setPw((p) => ({ ...p, repeat: e.target.value }))}
-            autoComplete="new-password"
-            minLength={6}
-            required
-          />
-        </label>
-        <Msg k="password" />
-        <button className="btn btn-primary" disabled={busy === 'password'}>
-          {busy === 'password' ? 'Cambiando…' : 'Cambiar contraseña'}
-        </button>
-      </form>
+      {hasPassword && (
+        <form className="panel" onSubmit={savePassword}>
+          <h3>Cambiar contraseña</h3>
+          <input type="text" autoComplete="username" value={profile.username} readOnly hidden />
+          <label className="field">
+            <span>Contraseña actual</span>
+            <input
+              type="password"
+              value={pw.current}
+              onChange={(e) => setPw((p) => ({ ...p, current: e.target.value }))}
+              autoComplete="current-password"
+              required
+            />
+          </label>
+          <label className="field">
+            <span>Contraseña nueva</span>
+            <input
+              type="password"
+              value={pw.next}
+              onChange={(e) => setPw((p) => ({ ...p, next: e.target.value }))}
+              autoComplete="new-password"
+              minLength={6}
+              required
+            />
+          </label>
+          <label className="field">
+            <span>Repetí la nueva</span>
+            <input
+              type="password"
+              value={pw.repeat}
+              onChange={(e) => setPw((p) => ({ ...p, repeat: e.target.value }))}
+              autoComplete="new-password"
+              minLength={6}
+              required
+            />
+          </label>
+          <Msg k="password" />
+          <button className="btn btn-primary" disabled={busy === 'password'}>
+            {busy === 'password' ? 'Cambiando…' : 'Cambiar contraseña'}
+          </button>
+        </form>
+      )}
 
       <button
         className="btn btn-danger"

@@ -103,6 +103,13 @@ export async function uploadAvatar(id, file) {
   return d.profiles[id]
 }
 
+export async function signInWithGoogle() {
+  throw new Error('En el modo de prueba no se puede entrar con Google.')
+}
+export async function authInfo() {
+  return { password: true, google: false }
+}
+
 export async function changePassword(username, current, next) {
   await net()
   const d = db()

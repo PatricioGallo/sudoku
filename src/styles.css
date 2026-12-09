@@ -231,6 +231,10 @@ button:focus-visible, input:focus-visible {
   line-height: 1.35;
 }
 .login .btn-primary { margin-top: 6px; }
+.btn-google { display: flex; gap: 10px; background: #fff; color: #1f1f1f; box-shadow: 0 4px 0 rgb(0 0 0 / 0.35); }
+.btn-google:disabled { opacity: 0.8; }
+.login-or { display: flex; align-items: center; gap: 10px; margin: 2px 0; color: var(--text-dim); font-size: 0.85rem; }
+.login-or::before, .login-or::after { content: ''; flex: 1; height: 1px; background: rgb(201 162 75 / 0.3); }
 .login .segmented { margin-bottom: 4px; }
 
 /* ---------- Barra superior ---------- */
