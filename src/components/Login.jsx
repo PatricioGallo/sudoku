@@ -2,6 +2,7 @@ import { useState } from 'react'
 import * as api from '@api'
 import Logo from './Logo.jsx'
 import GoogleButton from './GoogleButton.jsx'
+import MiniaSign from './MiniaSign.jsx'
 
 /** Entrada: con Google o con usuario y contraseña. */
 export default function Login({ initialError = '', startMode = 'login', onDemo, onContact }) {
@@ -120,6 +121,7 @@ export default function Login({ initialError = '', startMode = 'login', onDemo, 
         )}
         <a href="./privacidad.html">Privacidad</a>
       </p>
+      <MiniaSign />
     </div>
   )
 }

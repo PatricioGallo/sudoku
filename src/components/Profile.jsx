@@ -4,6 +4,7 @@ import { useState } from 'react'
 import * as api from '@api'
 import Avatar from './Avatar.jsx'
 import Icon from './Icon.jsx'
+import MiniaSign from './MiniaSign.jsx'
 import RanksDialog from './RanksDialog.jsx'
 import ShareSheet from './ShareSheet.jsx'
 import { LevelsList, PlayerHeader, ProfileExtras, RankPanel, StatsGrid, useRankPosition } from './PlayerProfile.jsx'
@@ -73,6 +74,7 @@ export default function Profile({ profile, stats, statsVersion = 0, onChange, on
           </>
         )}
       </p>
+      <MiniaSign />
       {ranksOpen && <RanksDialog stats={stats} onClose={() => setRanksOpen(false)} />}
       {sharing && <ShareSheet stats={stats} onClose={() => setSharing(false)} />}
     </main>
